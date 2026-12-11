@@ -11,6 +11,7 @@
     "vite": "^8.3.6"
   },
   "dependencies": {
+    "cannon": "^0.6.2",
     "lil-gui": "^0.21.0",
     "three": "^0.187.0"
   }
