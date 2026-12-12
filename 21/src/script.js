@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { GLTFLoader, DRACOLoader } from 'three/examples/jsm/Addons.js'
 import GUI from 'lil-gui'
 
 /**
@@ -13,6 +14,49 @@ const canvas = document.querySelector('canvas.webgl')
 
 // Scene
 const scene = new THREE.Scene()
+
+/**
+ * Models
+ */
+const dracoLoader = new DRACOLoader()
+
+const gltfLoader = new GLTFLoader()
+gltfLoader.setDRACOLoader(dracoLoader)
+
+// gltfLoader.load(
+//     // '/models/Duck/glTF/Duck.gltf',
+//     // '/models/FlightHelmet/glTF/FlightHelmet.gltf',
+//     '/models/Duck/glTF-Draco/Duck.gltf',
+//     (gltf) => {
+//         console.log('success')
+//         // const children = [...gltf.scene.children]
+//         // for(const child of children) {
+//         //     scene.add(child)
+//         // }
+
+//         scene.add(gltf.scene)
+//     },
+//     () => {
+//         console.log('progress')
+//     },
+//     () => {
+//         console.log('error')
+//     },
+// )
+
+let mixer = null
+
+gltfLoader.load(
+    '/models/Fox/glTF/Fox.gltf',
+    (gltf) => {
+        mixer = new THREE.AnimationMixer(gltf.scene)
+        const action = mixer.clipAction(gltf.animations[0])
+        action.play()
+
+        gltf.scene.scale.set(0.025, 0.025, 0.025)
+        scene.add(gltf.scene)
+    }
+)
 
 /**
  * Floor
@@ -102,6 +146,11 @@ const tick = () =>
     timer.update()
     const elapsedTime = timer.getElapsed()
     const deltaTime = timer.getDelta()
+
+    // Update mixer
+    if(mixer !== null) {
+        mixer.update(deltaTime)
+    }
 
     // Update controls
     controls.update()
