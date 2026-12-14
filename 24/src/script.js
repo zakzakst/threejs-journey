@@ -24,6 +24,18 @@ const scene = new THREE.Scene()
 /**
  * Environment Map
  */
+scene.environmentIntensity = 4
+scene.backgroundBlurriness = 0
+scene.backgroundIntensity = 1
+// scene.backgroundRotation.x = 1
+// scene.environmentRotation.x = 1
+
+gui.add(scene, 'environmentIntensity').min(0).max(10).step(0.001)
+gui.add(scene, 'backgroundBlurriness').min(0).max(1).step(0.001)
+gui.add(scene, 'backgroundIntensity').min(0).max(10).step(0.001)
+gui.add(scene.backgroundRotation, 'y').min(0).max(Math.PI * 2).step(0.001).name('backgroundRotationY')
+gui.add(scene.environmentRotation, 'y').min(0).max(Math.PI * 2).step(0.001).name('environmentRotationY')
+
 // LDR cube texture
 const environmentMap = cubeTextureLoader.load([
     '/environmentMaps/0/px.png',
