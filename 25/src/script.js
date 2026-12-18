@@ -57,6 +57,13 @@ hdrLoader.load('/environmentMaps/0/2k.hdr', (environmentMap) =>
 })
 
 /**
+ * Directional Light
+ */
+const directionalLight = new THREE.DirectionalLight('#ffffff', 6)
+directionalLight.position.set(3, 7, 6)
+scene.add(directionalLight)
+
+/**
  * Models
  */
 // Helmet
