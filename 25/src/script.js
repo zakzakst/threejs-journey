@@ -32,6 +32,8 @@ const updateAllMaterials = () =>
         if(child.isMesh)
         {
             // Activate shadow here
+            child.castShadow = true
+            child.receiveShadow = true
         }
     })
 }
@@ -60,7 +62,7 @@ hdrLoader.load('/environmentMaps/0/2k.hdr', (environmentMap) =>
  * Directional Light
  */
 const directionalLight = new THREE.DirectionalLight('#ffffff', 6)
-directionalLight.position.set(3, 7, 6)
+directionalLight.position.set(-4, 6.5, 2.5)
 scene.add(directionalLight)
 
 gui.add(directionalLight, 'intensity').min(0).max(10).step(0.001).name('lightIntensity')
@@ -70,11 +72,19 @@ gui.add(directionalLight.position, 'z').min(-10).max(10).step(0.001).name('light
 
 // Shadows
 directionalLight.castShadow = true
+directionalLight.shadow.camera.far = 15
+directionalLight.shadow.mapSize.set(512, 512)
+directionalLight.shadow.radius = 3
 gui.add(directionalLight, 'castShadow')
+gui.add(directionalLight.shadow, 'radius').min(1).max(5).step(0.01)
 
-// Helper
-const directionalLightHelper = new THREE.CameraHelper(directionalLight.shadow.camera)
-scene.add(directionalLightHelper)
+// // Helper
+// const directionalLightHelper = new THREE.CameraHelper(directionalLight.shadow.camera)
+// scene.add(directionalLightHelper)
+
+// Target
+directionalLight.target.position.set(0, 4, 0)
+directionalLight.target.updateWorldMatrix()
 
 /**
  * Models
