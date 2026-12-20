@@ -9,6 +9,7 @@ import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
  */
 const gltfLoader = new GLTFLoader()
 const hdrLoader = new HDRLoader()
+const textureLoader = new THREE.TextureLoader()
 
 /**
  * Base
@@ -100,6 +101,26 @@ gltfLoader.load(
         updateAllMaterials()
     }
 )
+
+/**
+ * Floor
+ */
+const floorColorTexture = textureLoader.load('/textures/wood_cabinet_worn_long/wood_cabinet_worn_long_diff_1k.jpg')
+const floorNormalTexture = textureLoader.load('/textures/wood_cabinet_worn_long/wood_cabinet_worn_long_nor_gl_1k.jpg')
+const floorAORoughnessMetalnessTexture = textureLoader.load('/textures/wood_cabinet_worn_long/wood_cabinet_worn_long_arm_1k.jpg')
+
+const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(8, 8),
+    new THREE.MeshStandardMaterial({
+        map: floorColorTexture,
+        normalMap: floorNormalTexture,
+        aoMap: floorAORoughnessMetalnessTexture,
+        roughnessMap: floorAORoughnessMetalnessTexture,
+        metalnessMap: floorAORoughnessMetalnessTexture,
+    })
+)
+floor.rotation.x = - Math.PI * 0.5
+scene.add(floor)
 
 /**
  * Sizes
