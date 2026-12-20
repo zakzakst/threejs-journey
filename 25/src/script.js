@@ -68,6 +68,14 @@ gui.add(directionalLight.position, 'x').min(-10).max(10).step(0.001).name('light
 gui.add(directionalLight.position, 'y').min(-10).max(10).step(0.001).name('lightY')
 gui.add(directionalLight.position, 'z').min(-10).max(10).step(0.001).name('lightZ')
 
+// Shadows
+directionalLight.castShadow = true
+gui.add(directionalLight, 'castShadow')
+
+// Helper
+const directionalLightHelper = new THREE.CameraHelper(directionalLight.shadow.camera)
+scene.add(directionalLightHelper)
+
 /**
  * Models
  */
@@ -141,6 +149,9 @@ gui.add(renderer, 'toneMapping', {
     ACESFilmic: THREE.ACESFilmicToneMapping,
 })
 gui.add(renderer, 'toneMappingExposure').min(0).max(10).step(0.001)
+
+// Shadows
+renderer.shadowMap.enabled = true
 
 /**
  * Animate
