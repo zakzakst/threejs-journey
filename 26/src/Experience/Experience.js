@@ -1,8 +1,18 @@
+import * as THREE from "three"
 import Sizes from "./Utils/Sizes"
 import Time from "./Utils/Time"
+import Camera from "./Camera"
+
+let instance = null
 
 export default class Experience {
   constructor(canvas) {
+    // Singleton
+    if (instance) {
+      return instance
+    }
+    instance = this
+
     // Global access
     window.experience = this
 
@@ -12,6 +22,8 @@ export default class Experience {
     // Setup
     this.sizes = new Sizes()
     this.time = new Time()
+    this.scene = new THREE.Scene()
+    this.camera = new Camera()
 
     // Size resize event
     this.sizes.on('resize', () => {
@@ -25,10 +37,12 @@ export default class Experience {
   }
 
   resize() {
-      console.log('resize')
+      // console.log('resize')
+      this.camera.resize()
   }
 
   update() {
-      console.log('update')
+      // console.log('update')
+      this.camera.update()
   }
 }
