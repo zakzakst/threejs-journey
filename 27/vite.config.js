@@ -1,4 +1,5 @@
 import { normalizePath } from 'vite'
+import glsl from 'vite-plugin-glsl'
 
 export default {
     root: 'src/', // Sources files (typically where index.html is)
@@ -27,6 +28,8 @@ export default {
                         server.ws.send({ type: 'full-reload' })
                 })
             }
-        }
+        },
+        // Handle shader files
+        glsl(),
     ],
 }
